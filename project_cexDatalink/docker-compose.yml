@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  ingestor:
+    build: .
+    container_name: cex-data-ingestor
+    environment:
+      # Anda bisa mengubah WebSocket URL di sini
+      - CEX_API_URL=wss://stream.binance.com:9443/ws/btcusdt@miniTicker
+    volumes:
+      # Mapping folder host agar file .bin tidak hilang ketika container mati
+      - ./storage_data:/app/storage_data
+    restart: unless-stopped

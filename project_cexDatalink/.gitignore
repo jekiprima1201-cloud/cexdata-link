@@ -1,0 +1,7 @@
+# Ignore local runtime storage and generated binary files
+storage_data/
+ingestor
+*.exe
+
+# Ignore local logs that may be created by the app
+*.log
